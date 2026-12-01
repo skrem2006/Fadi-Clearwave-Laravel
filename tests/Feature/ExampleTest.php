@@ -2,18 +2,34 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Database\Seeders\PageContentSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    use RefreshDatabase;
+
+    public function test_english_page_uses_database_content(): void
     {
+        $this->seed(PageContentSeeder::class);
+
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertOk();
+        $response->assertSee('Your workflow, finally clear.');
+    }
+
+    public function test_language_can_be_changed_to_arabic(): void
+    {
+        $this->seed(PageContentSeeder::class);
+
+        $this->get('/language/ar')->assertRedirect('/');
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('عملك صار اوضح واسهل');
+        $response->assertSee('dir="rtl"', false);
     }
 }
