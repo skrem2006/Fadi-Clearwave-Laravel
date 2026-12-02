@@ -24,7 +24,9 @@ class ExampleTest extends TestCase
     {
         $this->seed(PageContentSeeder::class);
 
-        $this->get('/language/ar')->assertRedirect('/');
+        $this->from('/previous-page')
+            ->get('/language/ar')
+            ->assertRedirect('/previous-page');
 
         $response = $this->get('/');
 
