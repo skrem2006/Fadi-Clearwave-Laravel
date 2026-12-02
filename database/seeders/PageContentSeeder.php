@@ -107,7 +107,7 @@ class PageContentSeeder extends Seeder
             'testimonials_label' => ['Customer Stories', 'اراء العملاء'],
             'testimonials_title' => ['Teams that love Clearwave', 'فرق تحب كليرويف'],
             'testimonials_description' => ["Don't take our word for it — here's what real teams say after 90 days.", 'شاهد اراء الفرق بعد استخدام المنصة لمدة 90 يوما.'],
-            'quote_1' => ['We replaced three separate tools with Clearwave and actually have fewer meetings now.', 'استبدلنا ثلاث ادوات بمنصة كليرويف واصبح العمل والاجتماعات اسهل.'],
+            'quote_1' => ["We replaced three separate tools with Clearwave and actually have fewer meetings now.", 'استبدلنا ثلاث ادوات بمنصة كليرويف واصبح العمل والاجتماعات اسهل.'],
             'quote_2' => ['The mobile app alone justified the switch. I can review dashboards between meetings.', 'تطبيق الهاتف ساعدني على مراجعة العمل بين الاجتماعات بسهولة.'],
             'quote_3' => ['Onboarding our 30-person team took one afternoon.', 'تم تجهيز فريقنا المكون من 30 شخصا خلال وقت قصير.'],
             'quote_4' => ['The reporting features are leagues ahead of what we had.', 'مميزات التقارير افضل بكثير من النظام السابق.'],
