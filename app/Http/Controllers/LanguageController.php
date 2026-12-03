@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use Astrotomic\Translatable\Locales;
 use Illuminate\Http\RedirectResponse;
 
 class LanguageController extends Controller
 {
-    public function update(string $locale): RedirectResponse
+    public function update(string $locale, Locales $locales): RedirectResponse
     {
-        if (in_array($locale, ['ar', 'en'], true)) {
+        if ($locales->has($locale)) {
             session(['locale' => $locale]);
         }
 

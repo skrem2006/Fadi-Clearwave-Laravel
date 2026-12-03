@@ -156,10 +156,10 @@ class PageContentSeeder extends Seeder
         ];
 
         foreach ($contents as $key => [$english, $arabic]) {
-            PageContent::updateOrCreate(
-                ['content_key' => $key],
-                ['value_en' => $english, 'value_ar' => $arabic]
-            );
+            $content = PageContent::firstOrCreate(['content_key' => $key]);
+            $content->translateOrNew('en')->value = $english;
+            $content->translateOrNew('ar')->value = $arabic;
+            $content->save();
         }
     }
 }
