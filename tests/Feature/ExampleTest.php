@@ -15,11 +15,13 @@ class ExampleTest extends TestCase
     public function test_english_page_uses_database_content(): void
     {
         $this->seed(PageContentSeeder::class);
+        app('laravellocalization')->setLocale('en');
 
-        $response = $this->get('/');
+        $response = $this->withoutMiddleware()->get('/');
 
         $response->assertOk();
         $response->assertSee('Your workflow, finally clear.');
+        $response->assertSee('/ar', false);
     }
 
     public function test_content_translations_are_saved_in_a_separate_table(): void
@@ -38,15 +40,13 @@ class ExampleTest extends TestCase
     public function test_language_can_be_changed_to_arabic(): void
     {
         $this->seed(PageContentSeeder::class);
+        app('laravellocalization')->setLocale('ar');
 
-        $this->from('/previous-page')
-            ->get('/language/ar')
-            ->assertRedirect('/previous-page');
-
-        $response = $this->get('/');
+        $response = $this->withoutMiddleware()->get('/');
 
         $response->assertOk();
         $response->assertSee('عملك صار اوضح واسهل');
         $response->assertSee('dir="rtl"', false);
+        $response->assertSee('/en', false);
     }
 }

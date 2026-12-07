@@ -1,8 +1,12 @@
 <?php
 
 use App\Http\Controllers\LandingController;
-use App\Http\Controllers\LanguageController;
 use Illuminate\Support\Facades\Route;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
-Route::get('/', [LandingController::class, 'index'])->name('landing');
-Route::get('/language/{locale}', [LanguageController::class, 'update'])->name('language');
+Route::group([
+    'prefix' => LaravelLocalization::setLocale(),
+    'middleware' => ['localize', 'localeSessionRedirect', 'localizationRedirect'],
+], function (): void {
+    Route::get('/', [LandingController::class, 'index'])->name('landing');
+});

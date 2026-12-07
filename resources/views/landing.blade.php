@@ -46,7 +46,7 @@
         <li><a href="#faq">{{ $contents['nav_faq'] }}</a></li>
       </ul>
       <div class="nav-cta">
-        <a href="{{ route('language', $locale === 'ar' ? 'en' : 'ar') }}" class="language-link">{{ $locale === 'ar' ? 'EN' : 'عربي' }}</a>
+        <a href="{{ LaravelLocalization::getLocalizedURL($locale === 'ar' ? 'en' : 'ar', null, [], true) }}" class="language-link">{{ $locale === 'ar' ? 'EN' : 'عربي' }}</a>
         <a href="#" class="btn-ghost">{{ $contents['sign_in'] }}</a>
         <a href="#" class="btn-primary">{{ $contents['start_trial'] }}</a>
       </div>
